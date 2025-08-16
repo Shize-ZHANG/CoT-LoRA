@@ -1,0 +1,21 @@
+DialoGPT-Large Model Information
+========================================
+Model Path: models/base/models--microsoft--DialoGPT-large/snapshots/d94f2131831e92dfd47e4fb32e62e349f8b1bd66
+Model Type: DialoGPT-Large
+Tokenizer: GPT2Tokenizer
+Quantization: 4-bit (NF4)
+Data Type: float16
+Device Map: auto
+Max Memory: 20GB (RTX 4090 optimized)
+
+Configuration:
+  base_model: microsoft/DialoGPT-large
+  torch_dtype: float16
+  device_map: auto
+  load_in_4bit: True
+  bnb_4bit_compute_dtype: float16
+  bnb_4bit_use_double_quant: True
+  bnb_4bit_quant_type: nf4
+  max_memory: {0: '20GB'}
+  gradient_checkpointing: True
+  use_cache: False

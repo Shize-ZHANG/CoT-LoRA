@@ -1,18 +1,14 @@
-# LoRA配置 (RTX 4090优化)
+# LoRA Configuration (RTX 4090 Optimized)
 task_type: "CAUSAL_LM"
 inference_mode: false
-r: 16                    # 降低rank以节省内存
-lora_alpha: 32          # alpha = 2 * r
+r: 4                     # Further reduced rank for RTX 4090
+lora_alpha: 8           # alpha = 2 * r
 lora_dropout: 0.1
 target_modules:
   - "q_proj"
   - "k_proj" 
   - "v_proj"
   - "o_proj"
-  - "gate_proj"
-  - "up_proj"
-  - "down_proj"
 modules_to_save:
   - "lm_head"
-  - "embed_tokens"
 bias: "none" 
