@@ -1,0 +1,95 @@
+{
+  "train": {
+    "sample_count": 33074,
+    "avg_input_length": 59.81955614682228,
+    "avg_output_length": 565.1077885952712,
+    "operator_distribution": {
+      "select": 40372,
+      "project": 35092,
+      "union": 2028,
+      "group": 2897,
+      "comparative": 5425,
+      "comparison": 1215,
+      "boolean": 8944,
+      "filter": 28193,
+      "aggregate": 13859,
+      "discard": 1052,
+      "arithmetic": 1695,
+      "intersection": 788,
+      "None": 101,
+      "superlative": 1071,
+      "sort": 393
+    },
+    "step_count_distribution": {
+      "5": 6134,
+      "3": 8264,
+      "6": 3682,
+      "7": 2385,
+      "4": 7857,
+      "2": 3428,
+      "8": 1324
+    }
+  },
+  "val": {
+    "sample_count": 4134,
+    "avg_input_length": 59.75205611998065,
+    "avg_output_length": 565.662312530237,
+    "operator_distribution": {
+      "select": 5058,
+      "project": 4350,
+      "discard": 127,
+      "boolean": 1158,
+      "union": 247,
+      "comparison": 143,
+      "filter": 3573,
+      "aggregate": 1697,
+      "arithmetic": 210,
+      "comparative": 680,
+      "intersection": 98,
+      "group": 354,
+      "superlative": 130,
+      "sort": 45,
+      "None": 23
+    },
+    "step_count_distribution": {
+      "3": 1005,
+      "4": 939,
+      "5": 815,
+      "7": 303,
+      "2": 453,
+      "6": 466,
+      "8": 153
+    }
+  },
+  "test": {
+    "sample_count": 4135,
+    "avg_input_length": 59.79516324062878,
+    "avg_output_length": 566.8157194679565,
+    "operator_distribution": {
+      "select": 5052,
+      "project": 4448,
+      "filter": 3466,
+      "aggregate": 1775,
+      "boolean": 1134,
+      "comparative": 698,
+      "discard": 146,
+      "arithmetic": 213,
+      "group": 353,
+      "union": 248,
+      "comparison": 151,
+      "intersection": 84,
+      "superlative": 113,
+      "sort": 57,
+      "None": 15
+    },
+    "step_count_distribution": {
+      "4": 969,
+      "7": 319,
+      "6": 470,
+      "5": 826,
+      "3": 982,
+      "2": 434,
+      "8": 135
+    }
+  }
+}
