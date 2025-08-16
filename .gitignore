@@ -1,0 +1,73 @@
+# 模型文件 - 这些通常很大，不应该提交
+models/base/models--*/
+models/base/.locks/
+*.bin
+*.safetensors
+*.ckpt
+*.pth
+
+# Python缓存文件
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# 日志文件
+logs/
+*.log
+*.out
+
+# 环境文件
+.env
+.venv/
+venv/
+env/
+ENV/
+
+# IDE文件
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# 临时文件
+*.tmp
+*.temp
+.DS_Store
+Thumbs.db
+
+# 数据文件
+*.csv
+*.json
+*.pkl
+*.pickle
+data/raw/
+data/processed/
+
+# 检查点文件
+checkpoints/
+runs/
+wandb/
+tensorboard_logs/
+
+# 配置文件（可选，根据项目需要调整）
+# configs/*.yaml
+# configs/*.json 
