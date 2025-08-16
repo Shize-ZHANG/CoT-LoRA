@@ -1,0 +1,38 @@
+# 训练配置 (RTX 4090优化)
+output_dir: "/home/wang/Downloads/feature_bench/CoT-LoRA/models/checkpoints"
+
+# 基础训练参数
+num_train_epochs: 3
+per_device_train_batch_size: 2      # RTX 4090优化
+per_device_eval_batch_size: 2
+gradient_accumulation_steps: 8       # 模拟batch_size=16
+
+# 学习率和优化器
+learning_rate: 1e-4
+lr_scheduler_type: "cosine"
+warmup_steps: 100
+weight_decay: 0.01
+
+# 内存优化
+fp16: true                          # 半精度训练
+dataloader_pin_memory: false        # 节省内存
+gradient_checkpointing: true        # 梯度检查点
+
+# 评估和保存
+evaluation_strategy: "steps"
+eval_steps: 100
+save_strategy: "steps"
+save_steps: 200
+save_total_limit: 3
+
+# 日志和监控
+logging_dir: "/home/wang/Downloads/feature_bench/CoT-LoRA/logs"
+logging_steps: 10
+report_to: ["tensorboard"]
+
+# 其他设置
+remove_unused_columns: false
+label_names: ["labels"]
+load_best_model_at_end: true
+metric_for_best_model: "eval_loss"
+greater_is_better: false 
