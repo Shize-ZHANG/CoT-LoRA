@@ -55,7 +55,7 @@ class LoRATrainer:
         self.model_config = self._load_config("model_config.yaml")
         
         # Setup paths
-        self.data_dir = self.project_root / "data" / "processed"
+        self.data_dir = self.project_root / "data" / "v41_processed"  # Use V4.1 dataset
         self.model_dir = self.project_root / "models"
         self.base_model_dir = self.model_dir / "base"
         self.output_dir = self.model_dir / "checkpoints"
@@ -194,7 +194,7 @@ class LoRATrainer:
         
         # Load processed datasets
         train_data = self._load_json_data("train_data.json")
-        val_data = self._load_json_data("val_data.json")
+        val_data = self._load_json_data("validation_data.json")
         
         # Convert to HuggingFace datasets
         train_dataset = Dataset.from_list(train_data)
@@ -268,7 +268,6 @@ class LoRATrainer:
         
         # Training arguments
         training_args = TrainingArguments(
-            output_dir=str(self.output_dir),
             **self.training_config
         )
         
