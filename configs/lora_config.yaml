@@ -1,14 +1,13 @@
-# LoRA Configuration (RTX 4090 Optimized)
+# LoRA Configuration (V4.1 Dataset Optimized - DialoGPT Compatible)
 task_type: "CAUSAL_LM"
 inference_mode: false
-r: 4                     # Further reduced rank for RTX 4090
-lora_alpha: 8           # alpha = 2 * r
+r: 8                     # Increased rank for complex V4.1 tasks
+lora_alpha: 16          # alpha = 2 * r for better expressiveness
 lora_dropout: 0.1
 target_modules:
-  - "q_proj"
-  - "k_proj" 
-  - "v_proj"
-  - "o_proj"
+  - "c_attn"            # GPT2 attention projection
+  - "c_proj"            # GPT2 output projection
+  - "c_fc"              # GPT2 MLP first layer
 modules_to_save:
   - "lm_head"
 bias: "none" 
