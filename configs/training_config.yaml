@@ -1,16 +1,16 @@
-# Training Configuration (RTX 4090 Optimized)
+# Training Configuration (V4.1 Dataset Optimized)
 output_dir: "/home/wang/Downloads/feature_bench/CoT-LoRA/models/checkpoints"
 
 # Basic training parameters
-num_train_epochs: 3
-per_device_train_batch_size: 1      # Further reduced for RTX 4090
-per_device_eval_batch_size: 1
-gradient_accumulation_steps: 16      # Simulate batch_size=16
+num_train_epochs: 8                  # More epochs for small dataset
+per_device_train_batch_size: 1       # Keep small for memory
+per_device_eval_batch_size: 1        # Keep small for memory
+gradient_accumulation_steps: 4       # Adjusted for small dataset (effective batch size = 4)
 
 # Learning rate and optimizer
-learning_rate: 1e-4
+learning_rate: 0.0001                # Slightly higher for small dataset (1e-4 as float)
 lr_scheduler_type: "cosine"
-warmup_steps: 100
+warmup_steps: 20                     # Reduced warmup for small dataset
 weight_decay: 0.01
 
 # Memory optimization
@@ -20,15 +20,15 @@ gradient_checkpointing: true        # Gradient checkpointing
 max_grad_norm: 1.0                  # Gradient clipping
 
 # Evaluation and saving
-evaluation_strategy: "steps"
-eval_steps: 100
+eval_strategy: "steps"
+eval_steps: 25                       # More frequent evaluation for small dataset
 save_strategy: "steps"
-save_steps: 200
-save_total_limit: 3
+save_steps: 50                       # More frequent saving for small dataset
+save_total_limit: 3                  # Fewer checkpoints for small dataset
 
 # Logging and monitoring
 logging_dir: "/home/wang/Downloads/feature_bench/CoT-LoRA/logs"
-logging_steps: 10
+logging_steps: 2                     # Very frequent logging for small dataset
 report_to: ["tensorboard"]
 
 # Other settings
